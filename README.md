@@ -210,7 +210,7 @@ The authors review eligibility and evidence coding before adding studies. See [C
 
 ## Citation
 
-Use [CITATION.bib](CITATION.bib) or [CITATION.cff](CITATION.cff). Cite the fixed evidence version when reusing its records, and credit the primary studies for their findings.
+Use [CITATION.bib](CITATION.bib) or [CITATION.cff](CITATION.cff) to cite Preprints.org v2. The survey is also available on [alphaXiv (10.83249/f1ty-6988)](https://doi.org/10.83249/f1ty-6988). Cite the fixed evidence version when reusing its records, and credit the primary studies for their findings.
 
 ## Manuscript and review status
 
