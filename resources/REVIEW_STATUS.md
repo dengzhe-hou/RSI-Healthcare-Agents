@@ -12,4 +12,4 @@ No new patient data were collected. Third-party articles, patient records, API k
 
 The AI-use declaration and Funding statement for the manuscript remain for the author. This status record describes the resource preparation and verification state; it does not complete either manuscript statement.
 
-The evidence resources were made public on 9 November 2026 with author authorization. The revised survey was posted on 17 November 2026 as [Preprints.org v2](https://www.preprints.org/manuscript/202605.1547/v2) and is also available on [alphaXiv](https://www.alphaxiv.org/abs/2611.recursive-self-improvement-healthcare-agents). Author verification is incomplete. No additional open-content license has been selected.
+The [resource documentation](README.md#cite-and-interpret-the-resource) links to the current survey and describes the resource release. See [rights and source material](RIGHTS.md) for reuse terms.

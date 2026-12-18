@@ -100,11 +100,11 @@ def main():
     parser.add_argument('--bib', type=Path, default=OUT / 'references.bib')
     parser.add_argument('--bbl', type=Path)
     args = parser.parse_args()
-    source = entries(args.bib.read_text())
-    keys = re.findall(r'\\bibitem(?:\[[^]]*\])?\{([^}]+)\}', args.bbl.read_text()) if args.bbl else list(source)
+    source = entries(args.bib.read_text(encoding='utf-8'))
+    keys = re.findall(r'\\bibitem(?:\[[^]]*\])?\{([^}]+)\}', args.bbl.read_text(encoding='utf-8')) if args.bbl else list(source)
     if len(keys) != len(set(keys)):
         raise ValueError('Duplicate citation numbers in bibliography input')
-    mapped = {s['key']: s for s in json.loads((ROOT / 'map/data.json').read_text())['studies']}
+    mapped = {s['key']: s for s in json.loads((ROOT / 'map/data.json').read_text(encoding='utf-8'))['studies']}
     records = []
     for number, key in enumerate(keys, 1):
         entry = source[key]
@@ -129,8 +129,8 @@ def main():
     evidence_count = sum(x['in_evidence_map'] for x in records)
     counts = dict(total=len(records), evidence=evidence_count, other=len(records) - evidence_count)
     OUT.mkdir(exist_ok=True)
-    (OUT / 'references.bib').write_text('\n\n'.join(r['bibtex'] for r in records) + '\n')
-    (OUT / 'references.json').write_text(json.dumps(dict(counts=counts, references=records), ensure_ascii=False, indent=2) + '\n')
+    (OUT / 'references.bib').write_text('\n\n'.join(r['bibtex'] for r in records) + '\n', encoding='utf-8')
+    (OUT / 'references.json').write_text(json.dumps(dict(counts=counts, references=records), ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     esc = html.escape
     items = []
     for r in records:
@@ -146,11 +146,11 @@ def main():
 <span class="reference-number">[{r['number']}]</span><article><h2 class="reference-title">{esc(r['title'])}</h2>
 <p class="reference-authors">{esc(author_text)}</p><p class="reference-venue">{esc(detail)}</p>
 <div class="reference-actions">{source}{evidence}<details><summary>BibTeX</summary><div class="reference-bib"><button type="button" data-copy>Copy</button><pre>{esc(r['bibtex'])}</pre></div></details></div></article></li>''')
-    page = (ROOT / 'references/template.html').read_text()
+    page = (ROOT / 'references/template.html').read_text(encoding='utf-8')
     page = page.replace('<!-- REFERENCES -->', '\n'.join(items))
     for key, value in counts.items():
         page = page.replace('{{' + key + '}}', str(value))
-    (OUT / 'index.html').write_text(page)
+    (OUT / 'index.html').write_text(page, encoding='utf-8')
     print(json.dumps(counts))
 
 

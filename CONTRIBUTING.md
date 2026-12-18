@@ -8,7 +8,7 @@ For a proposed new study, enter its title, primary-report URL and a brief descri
 
 For a scope question, identify the study or mechanism and explain which eligibility criterion needs clarification.
 
-Papers first made available after 4 November 2026 are listed in the website and README recently-added sections after review. They do not enter the survey's 85-study snapshot automatically.
+Papers first made available after 4 November 2026 are listed on the [project website](https://dengzhe-hou.github.io/RSI-Healthcare-Agents/#recently-added) after review, with the newest additions first. They do not enter the survey's 85-study snapshot automatically.
 
 The released `resources/snapshots/2026-11-04/` directory and the `evidence-2026-11-04-v0.3.2` tag are fixed. Corrections are documented before a new evidence release. Website presentation changes can be made without rewriting the fixed snapshot.
 

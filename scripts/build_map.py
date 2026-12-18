@@ -32,7 +32,7 @@ def plain(s):
     return re.sub(r'\s+', ' ', s.replace('{','').replace('}','').replace('$','')).strip()
 
 def build_context(path, keys):
-    tex = path.read_text()
+    tex = path.read_text(encoding='utf-8')
     tex = tex[tex.index('\\section{Introduction}'):]
     tex = tex.split('\\bibliographystyle')[0]
     tex = re.sub(r'(?m)(?<!\\)%.*$', '', tex)
@@ -129,18 +129,18 @@ def md(s):return str(s).replace('|','/').replace('\n',' ')
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--manuscript',type=Path);args=parser.parse_args()
-    evidence=json.loads((SNAP/'evidence_map.json').read_text());design=json.loads((SNAP/'study_design_matrix.json').read_text())
-    summaries={x['key']:x for x in json.loads((SNAP/'mechanism_summaries.json').read_text())}
+    evidence=json.loads((SNAP/'evidence_map.json').read_text(encoding='utf-8'));design=json.loads((SNAP/'study_design_matrix.json').read_text(encoding='utf-8'))
+    summaries={x['key']:x for x in json.loads((SNAP/'mechanism_summaries.json').read_text(encoding='utf-8'))}
     by_key={p['key']:p for p in evidence};assert len(evidence)==len(design)==85
     assert set(by_key)=={p['key'] for p in design}
     bibs={}
-    for entry in re.split(r'(?m)(?=^@)',(ROOT/'resources/references_mapped.bib').read_text()):
+    for entry in re.split(r'(?m)(?=^@)',(ROOT/'resources/references_mapped.bib').read_text(encoding='utf-8')):
         m=re.match(r'@\w+\{([^,]+),',entry)
         if m:bibs[m[1]]=entry.strip()
     assert set(by_key)<=set(bibs)
     context_path=ROOT/'map/survey_context.json'
-    if args.manuscript:context_path.write_text(json.dumps(build_context(args.manuscript,set(by_key)),ensure_ascii=False,indent=2)+'\n')
-    context=json.loads(context_path.read_text())
+    if args.manuscript:context_path.write_text(json.dumps(build_context(args.manuscript,set(by_key)),ensure_ascii=False,indent=2)+'\n', encoding='utf-8')
+    context=json.loads(context_path.read_text(encoding='utf-8'))
     studies=[]
     for row in design:
         p={**by_key[row['key']],**row};p['group_label']=p['mechanism_group_label'];p['bibtex']=bibs[p['key']]
@@ -156,7 +156,7 @@ def main():
     layout=positions(studies,context['edges'])
     for p in studies:p['x'],p['y']=layout[p['key']]
     out=dict(cutoff='2026-11-04',resource_version='0.3.2',groups=GROUPS,levels=LEVELS,settings=SETTINGS,studies=studies,edges=context['edges'],sections=context['sections'],passages=context['paragraphs'],examples=EXAMPLES)
-    (ROOT/'map/data.json').write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n')
+    (ROOT/'map/data.json').write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n', encoding='utf-8')
     lines=['# Healthcare agent self-improvement paper collection','',
        '[Homepage](https://dengzhe-hou.github.io/RSI-Healthcare-Agents/) · [Interactive network](https://dengzhe-hou.github.io/RSI-Healthcare-Agents/map/) · [Evidence and templates](resources/) · [85 BibTeX entries](resources/references_mapped.bib)','',
        'This reading collection accompanies *A Survey on Recursive Self-Improvement in Healthcare AI Agents*. All 85 records come from the fixed 4 November 2026 snapshot. The groups and evidence codes are unchanged.','',
@@ -174,7 +174,7 @@ def main():
             lines.append(f"| **[{md(p['name'])}]({p['source_url']})**<br>{md(p['title'])}<br>[Evidence record](https://dengzhe-hou.github.io/RSI-Healthcare-Agents/map/#{p['key']}) | {p['year']}<br>{md(p['venue'])} | {md(p['summary']['changes_fixed'])} | {md(p['summary']['evaluation'])} |")
     lines+=['','## Reading the records','', 'Each network record includes the update target, retained artifact, fixed components, feedback, controls, independent tests and original source locators. Network edges mean that two mapped studies are cited in the same paragraph of the current review. They do not denote a citation from one primary paper to another.','',
         'Publication and study-evaluation information is reported as recorded at the snapshot, not continuously re-verified. See [review status](resources/REVIEW_STATUS.md), [coding guide](resources/EVIDENCE_CODING_GUIDE.md) and [contribution instructions](CONTRIBUTING.md).']
-    (ROOT/'PAPERS.md').write_text('\n'.join(lines)+'\n')
+    (ROOT/'PAPERS.md').write_text('\n'.join(lines)+'\n', encoding='utf-8')
     print(json.dumps(dict(studies=len(studies),edges=len(context['edges']),passages=len(context['paragraphs']),with_context=sum(bool(p['sections']) for p in studies))))
 
 if __name__=='__main__':main()

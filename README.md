@@ -41,13 +41,7 @@ Six studies illustrated in the survey. The rows identify concrete update objects
 
 ## Recently added
 
-We maintain this paper collection as new healthcare-agent studies appear. Studies first made available after the survey cutoff of 4 November 2026 will be listed here after review, with the newest additions first.
-
-| Added | Study | Primary report | Update mechanism |
-|---|---|---|---|
-| - | No additions after the survey cutoff yet. | - | - |
-
-[Suggest a paper, correction or scope question](https://github.com/dengzhe-hou/RSI-Healthcare-Agents/issues/new/choose). The 85-study survey snapshot remains fixed at [version 0.3.2](https://github.com/dengzhe-hou/RSI-Healthcare-Agents/tree/evidence-2026-11-04-v0.3.2/resources).
+See [recently added studies](https://dengzhe-hou.github.io/RSI-Healthcare-Agents/#recently-added) for papers first made available after the 4 November 2026 survey cutoff. The [85-study survey snapshot](https://github.com/dengzhe-hou/RSI-Healthcare-Agents/tree/evidence-2026-11-04-v0.3.2/resources) remains fixed at version 0.3.2. See [Contribute](#contribute) to suggest a paper, report a correction or ask about scope.
 
 ## Paper collection
 

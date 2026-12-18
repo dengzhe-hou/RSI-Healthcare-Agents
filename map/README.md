@@ -4,7 +4,7 @@ The network and paper index use the 85 unchanged records in `resources/snapshots
 
 ## Discussion links and survey sections
 
-`survey_context.json` stores section headings, cited bibliography keys and short excerpts from the author-revision manuscript of 12 November 2026. An edge is present exactly when both mapped keys occur in the same prose paragraph. This is a co-discussion index of this survey, not a citation network between the primary papers. Figures, tables, equations and bibliography entries are excluded. All 85 records have at least one indexed discussion location.
+`survey_context.json` stores section headings, cited bibliography keys and short excerpts from the author-revision manuscript of 12 November 2026. An edge is present exactly when both mapped keys occur in the same prose paragraph. This is a co-discussion index of this survey, not a citation network between the primary papers. Figures, tables, equations and bibliography entries are excluded. The saved manuscript context indexes discussion locations for 83 of the 85 records.
 
 The detail panel shows sentences containing the selected paper's citation. Excerpts can be truncated and do not replace the primary source. The current full manuscript PDF is not published here.
 
