@@ -28,11 +28,11 @@ The example joins CSV and JSON by the stable bibliography key, filters update ta
 
 See [CITATION.cff](../CITATION.cff) and [BibTeX](../CITATION.bib). Cite the accompanying manuscript for use of its healthcare synthesis and coding operationalization; identify the resource version when reporting an extraction or reanalysis. Credit the original conceptual and primary sources where their definitions or findings are used.
 
-These are literature-extraction records, not a patient dataset or executable benchmark. Publication status, mechanism level, demonstrated benefit and clinical evaluation remain separate judgments. Read [rights](RIGHTS.md), [fixed-version policy](VERSIONS.md) and [changelog](CHANGELOG.md). No Zenodo DOI or arXiv identifier has been assigned to this revised manuscript/resource at preparation time.
+These are literature-extraction records, not a patient dataset or executable benchmark. Publication status, mechanism level, demonstrated benefit and clinical evaluation remain separate judgments. Read [rights](RIGHTS.md), [fixed-version policy](VERSIONS.md) and [changelog](CHANGELOG.md).
 
-The revised manuscript remains under author revision and is not included in this resource publication. Its earlier version is on [Preprints.org](https://www.preprints.org/manuscript/202605.1547), with a different title and earlier contents.
+The revised survey was posted on 17 November 2026 as [Preprints.org v2](https://www.preprints.org/manuscript/202605.1547/v2) and is also available on [alphaXiv](https://www.alphaxiv.org/abs/2611.recursive-self-improvement-healthcare-agents).
 
-The evidence resources were made public on 9 November 2026 with author authorization. Manuscript revision continues, and arXiv upload and submission remain paused. No additional open-content license has been selected.
+The evidence resources were made public on 9 November 2026 with author authorization. No additional open-content license has been selected.
 
 ## Design an evaluation and record it
 
